@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Neighbors — Wyngate Citizens Association</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #1a2744;
+      --navy-light: #243358;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #faf8f3;
+      --text: #2c2c2c;
+      --text-light: #666;
+      --border: #ddd8cc;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--navy);
+      z-index: 100;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      opacity: 1;
+      color: var(--gold-light);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      transition: all 0.3s;
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      background: var(--navy);
+      padding: 7rem 1.5rem 3.5rem;
+      text-align: center;
+    }
+
+    .page-header .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.15;
+    }
+
+    .page-header .divider {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      margin: 1.25rem auto 0;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .content-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 5rem;
+    }
+
+    /* ── SECTION BLOCKS ── */
+    .history-section {
+      margin-bottom: 4rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .history-section:last-child {
+      border-bottom: none;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .history-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+      line-height: 1.25;
+    }
+
+    .section-rule {
+      width: 36px;
+      height: 3px;
+      background: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .history-section p {
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .history-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .history-section a {
+      color: var(--navy);
+      text-decoration: underline;
+      text-decoration-color: var(--gold);
+    }
+
+    .history-section a:hover {
+      color: var(--gold);
+    }
+
+    /* ── PHOTO PAIR ── */
+    .photo-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .photo-item img {
+      width: 100%;
+      display: block;
+      border: 1px solid var(--border);
+    }
+
+    .photo-caption {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-top: 0.5rem;
+      line-height: 1.4;
+    }
+
+    /* ── MAP GRID ── */
+    .map-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .map-item img {
+      width: 100%;
+      display: block;
+      border: 1px solid var(--border);
+    }
+
+    .map-item .map-year {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1.05rem;
+      margin-top: 0.6rem;
+    }
+
+    .map-item .photo-caption a {
+      color: var(--navy);
+      text-decoration: underline;
+      text-decoration-color: var(--gold);
+    }
+
+    /* ── SINGLE PHOTO ── */
+    .photo-single {
+      margin: 2rem 0;
+    }
+
+    .photo-single img {
+      width: 100%;
+      display: block;
+      border: 1px solid var(--border);
+    }
+
+    /* ── AERIAL SLIDER ── */
+    .aerial-slider-wrap {
+      margin: 2rem 0;
+    }
+
+    .year-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .year-btn {
+      background: #fff;
+      border: none;
+      padding: 0.5rem 1.1rem;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-light);
+      cursor: pointer;
+      border-right: 1px solid var(--border);
+      transition: background 0.2s, color 0.2s;
+      letter-spacing: 0.05em;
+    }
+
+    .year-btn:last-child { border-right: none; }
+
+    .year-btn.active {
+      background: var(--navy);
+      color: var(--gold);
+    }
+
+    .year-btn:hover:not(.active) {
+      background: var(--cream);
+      color: var(--navy);
+    }
+
+    .slider-container {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      cursor: ew-resize;
+      user-select: none;
+      border: 1px solid var(--border);
+    }
+
+    .slider-container img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .slider-top {
+      position: absolute;
+      top: 0; left: 0;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .slider-top img {
+      width: auto;
+      height: 100%;
+      max-width: none;
+      position: absolute;
+      top: 0; left: 0;
+    }
+
+    /* make base image take correct width */
+    .slider-base img {
+      width: 100%;
+    }
+
+    .slider-handle {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 100%;
+      background: var(--gold);
+      pointer-events: none;
+    }
+
+    .slider-handle::before,
+    .slider-handle::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 36px;
+      background: var(--gold);
+      border-radius: 50%;
+      top: 50%;
+      margin-top: -18px;
+    }
+
+    .slider-handle::after {
+      background: var(--navy);
+      width: 28px;
+      height: 28px;
+      margin-top: -14px;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .slider-labels span {
+      background: var(--navy);
+      color: var(--gold);
+      padding: 0.2rem 0.6rem;
+      font-size: 0.75rem;
+    }
+
+    /* ── AD PAIR ── */
+    .ad-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .ad-item img {
+      width: 100%;
+      display: block;
+      border: 1px solid var(--border);
+    }
+
+    /* ── NOTABLE PEOPLE ── */
+    .notable-list {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .notable-item {
+      border-left: 3px solid var(--gold);
+      padding-left: 1.25rem;
+    }
+
+    .notable-item h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+
+    /* ── DISCLAIMER BOX ── */
+    .disclaimer-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--navy);
+      padding: 1.25rem 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin: 1.5rem 0;
+    }
+
+    .disclaimer-box a {
+      color: var(--navy);
+      text-decoration: underline;
+      text-decoration-color: var(--gold);
+    }
+
+    /* ── INSTRUCTIONS NOTE ── */
+    .instructions-note {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      padding: 1rem 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin: 1.5rem 0;
+    }
+
+    .instructions-note strong {
+      color: var(--navy);
+    }
+
+    /* ── PENDING NOTICE ── */
+    .pending-notice {
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-left: 3px solid var(--gold);
+      padding: 1.25rem 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin: 1.5rem 0;
+      font-style: italic;
+    }
+
+    /* ── DOWNLOAD BOX ── */
+    .download-box {
+      background: var(--navy);
+      color: #fff;
+      padding: 1.75rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .download-box p {
+      color: rgba(255,255,255,0.85) !important;
+      margin: 0 !important;
+      font-size: 0.95rem;
+    }
+
+    .download-box strong {
+      display: block;
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.5rem;
+      border-radius: 2px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+    }
+
+    /* ── CREDITS ── */
+    .credits-note {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy-light);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.85rem;
+      border-top: 3px solid var(--gold);
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        width: 100%;
+        background: var(--navy);
+        flex-direction: column;
+        padding: 1rem 1.5rem 1.5rem;
+        gap: 1rem;
+        border-bottom: 3px solid var(--gold);
+      }
+
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: flex; }
+
+      .photo-pair,
+      .ad-pair,
+      .map-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .aerial-slider-wrap {
+        margin: 1.5rem 0;
+      }
+
+      .year-btn {
+        padding: 0.5rem 0.7rem;
+        font-size: 0.78rem;
+      }
+
+      .download-box {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .aerial-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── FACT LIST / CARDS (about, community) ── */
+    .fact-list { list-style: none; margin: 1.5rem 0; }
+    .fact-list li {
+      border-left: 3px solid var(--gold);
+      background: #fff;
+      padding: 0.9rem 1.25rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.97rem;
+    }
+    .group-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      padding: 1.75rem 2rem;
+      margin-top: 1.5rem;
+    }
+    .group-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .group-card p { margin-bottom: 1rem; }
+
+    /* ── NAV COLLAPSE (8 menu items) ── */
+    @media (max-width: 1000px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        width: 100%;
+        background: var(--navy);
+        flex-direction: column;
+        padding: 1rem 1.5rem 1.5rem;
+        gap: 1rem;
+        border-bottom: 3px solid var(--gold);
+      }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: flex; }
+    }
+
+    /* ── NEW NEIGHBORS ── */
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .res-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      padding: 1.1rem 1.25rem;
+      font-size: 0.93rem;
+      line-height: 1.55;
+    }
+    .res-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+    .res-card p { margin-bottom: 0.4rem !important; }
+    .res-card p:last-child { margin-bottom: 0 !important; }
+    .res-list { list-style: none; margin: 1rem 0; }
+    .res-list li {
+      border-left: 3px solid var(--gold);
+      padding: 0.35rem 0 0.35rem 1rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+    }
+    .res-list strong { color: var(--navy); }
+    .history-section h3.sub {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin: 1.75rem 0 0.25rem;
+    }
+    .print-only { display: none; }
+
+    .welcome-photos { display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; margin:0 0 2.5rem; }
+    .welcome-photos img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+    @media (max-width: 600px) { .welcome-photos { grid-template-columns:1fr; } }
+    @media print { .welcome-photos { gap:0.4rem; margin-bottom:1rem; } }
+
+    /* ── PRINT ── */
+    @media print {
+      @page { margin: 0.6in; }
+      nav, .nav-toggle, footer { display: none !important; }
+      body { background: #fff; font-size: 11pt; line-height: 1.45; }
+      .page-header { background: #fff !important; padding: 0 0 0.5rem; border-bottom: 2px solid #c9a84c; }
+      .page-header h1 { color: #1a2744 !important; font-size: 22pt; }
+      .page-header .divider { display: none; }
+      .content-wrap { max-width: none; padding: 0.5rem 0 0; }
+      .history-section { margin-bottom: 1rem !important; padding-bottom: 1rem !important; }
+      .history-section h2 { font-size: 15pt; break-after: avoid; }
+      h3, h3.sub { break-after: avoid; }
+      .res-grid { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .res-card, .res-list li { break-inside: avoid; }
+      .res-card { padding: 0.5rem 0.75rem; font-size: 10pt; }
+      .res-list li { font-size: 10pt; margin-bottom: 0.3rem; }
+      a { color: #1a2744 !important; text-decoration: none !important; }
+      a.full::after { content: " (" attr(href) ")"; font-size: 8.5pt; color: #555; word-break: break-all; }
+      .print-only { display: block; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html">WCA</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="meetings.html">Meetings</a></li>
+        <li><a href="july4th.html">July 4th</a></li>
+        <li><a href="presidents-corner.html">President's Corner</a></li>
+        <li><a href="community.html">Community</a></li>
+        <li><a href="join.html">Join</a></li>
+      </ul>
+      <div class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <p class="eyebrow">For New Neighbors</p>
+    <h1>Welcome to Wyngate</h1>
+    <div class="divider"></div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content-wrap">
+
+    <div class="welcome-photos">
+      <img src="images/welcome-1.jpg" alt="Wyngate neighbors gathered in the street with bikes" />
+      <img src="images/welcome-2.jpg" alt="Neighbors on blankets on a large grassy field" />
+      <img src="images/welcome-3.jpg" alt="Wyngate neighbors and their dogs gathered on a lawn" />
+    </div>
+
+    <!-- WELCOME -->
+    <div class="history-section">
+      <p class="section-label">Welcome</p>
+      <h2>Congratulations on Your New Home!</h2>
+      <div class="section-rule"></div>
+      <p>We hope you'll love the Wyngate community as much as we do. Wyngate has two collaborative, volunteer-run neighborhood organizations, and we'd like to welcome you to both.</p>
+
+      <div class="group-card">
+        <h3>Wyngate Citizens Association (WCA)</h3>
+        <p>The WCA represents residents of our neighborhood. It maintains a community listserv and sponsors popular activities such as presentations by residents, movie night, and the annual <a href="july4th.html">4th of July parade</a>.</p>
+        <p>We recommend joining the WCA listserv. It's a valuable resource for finding out what's going on in the neighborhood and for getting recommendations for local services. To subscribe, email <a href="mailto:WyngateCitizens+subscribe@groups.io">WyngateCitizens+subscribe@groups.io</a> with a request to join, and include your name and address.</p>
+        <p>To become a member, see the <a href="join.html">Join</a> page. For the meeting schedule, see <a href="meetings.html">Meetings</a>.</p>
+      </div>
+
+      <div class="group-card">
+        <h3>Wyngate Maplewood Neighbors Helping Neighbors (WMNHN)</h3>
+        <p>WMNHN is a free, all-volunteer village that facilitates "neighborly" assistance such as transportation and simple repairs. To learn more, visit <a href="https://wmnhn.org" target="_blank">wmnhn.org</a>.</p>
+        <p>To ask for assistance or to volunteer, call 301-388-5112 or email <a href="mailto:WMNHN.Village@gmail.com">WMNHN.Village@gmail.com</a>.</p>
+      </div>
+    </div>
+
+    <!-- GET TO KNOW NEIGHBORS -->
+    <div class="history-section">
+      <p class="section-label">Meet Your Neighbors</p>
+      <h2>Ongoing Activities</h2>
+      <div class="section-rule"></div>
+      <p>We encourage you to drop in and meet your neighbors at some of our ongoing activities:</p>
+      <ul class="res-list">
+        <li>Saturday 9 AM walk, starting in front of Wyngate Elementary School</li>
+        <li>Seasonal gardening group</li>
+        <li>Monthly book, movie, art, and 55+ discussion groups</li>
+        <li>Knitting group</li>
+      </ul>
+      <p>To find out about upcoming and ongoing events, email <a href="mailto:WMNHN.Village@gmail.com">WMNHN.Village@gmail.com</a> and ask to be added to the contact list, or check the calendar at <a href="https://wmnhn.org" target="_blank">wmnhn.org</a>.</p>
+      <p>We're always looking for new ideas to build community. If you enjoyed a project or event in your old neighborhood, please share it with us!</p>
+    </div>
+
+    <!-- RESOURCE GUIDE -->
+    <div class="history-section">
+      <p class="section-label">Resource Guide</p>
+      <h2>Phone Numbers &amp; Websites</h2>
+      <div class="section-rule"></div>
+      <p>Frequently requested services for Wyngate residents.</p>
+
+      <h3 class="sub">Neighborhood</h3>
+      <ul class="res-list">
+        <li><strong>WCA listserv:</strong> email <a href="mailto:WyngateCitizens+subscribe@groups.io">WyngateCitizens+subscribe@groups.io</a> with your name and address</li>
+        <li><strong>WCA membership:</strong> see the <a href="join.html">Join</a> page</li>
+        <li><strong>Neighbors Helping Neighbors:</strong> 301-388-5112 or <a href="mailto:WMNHN.Village@gmail.com">WMNHN.Village@gmail.com</a></li>
+        <li><strong>Wyngate Elementary School parent listserv:</strong> email <a href="mailto:wyngateparents@googlegroups.com">wyngateparents@googlegroups.com</a> to request to join</li>
+      </ul>
+
+      <h3 class="sub">Emergency</h3>
+      <div class="res-grid">
+        <div class="res-card"><h3>Police</h3><p>Emergency: 911</p><p>Non-emergency: 301-279-8000</p></div>
+        <div class="res-card"><h3>Fire</h3><p>Emergency: 911</p><p>Non-emergency: 301-652-5602</p></div>
+        <div class="res-card"><h3>Bethesda-Chevy Chase Rescue Squad</h3><p>Emergency: 911</p><p>Non-emergency: 301-652-0077</p></div>
+        <div class="res-card"><h3>Alert Montgomery</h3><p>County emergency alerts by text or email: <a href="https://www.montgomerycountymd.gov/oemhs/alertmontgomery/" target="_blank" class="full">sign up</a></p></div>
+      </div>
+
+      <h3 class="sub">Utilities</h3>
+      <div class="res-grid">
+        <div class="res-card"><h3>Electricity — PEPCO</h3><p>1-877-737-2662</p><p><a href="https://www.pepco.com/Outages/ReportanOutage/Pages/default.aspx" target="_blank" class="full">Report an outage</a></p></div>
+        <div class="res-card"><h3>Gas — Washington Gas</h3><p>For a gas emergency, call 911, then the Washington Gas emergency line: 844-WASHGAS (844-927-4427), option 1</p></div>
+        <div class="res-card"><h3>Water &amp; Sewer — WSSC</h3><p>301-206-4002</p><p><a href="mailto:emergencycallcenter@wsscwater.com">emergencycallcenter@wsscwater.com</a></p></div>
+      </div>
+
+      <h3 class="sub">Local Government</h3>
+      <ul class="res-list">
+        <li><strong>County information:</strong> call 311 or visit <a href="https://montgomerycountymd.gov/MC311/" target="_blank" class="full">MC311</a></li>
+        <li><strong>Health and human services:</strong> call 211 or visit <a href="https://211md.org/" target="_blank">211md.org</a></li>
+      </ul>
+
+      <h3 class="sub">Trash, Recycling &amp; Yard</h3>
+      <ul class="res-list">
+        <li><strong>Collection day:</strong> Thursdays. Put trash cans and recycling bins at the curb by 7 AM. <a href="https://montgomerycountymd.gov/sws/" target="_blank" class="full">County trash and recycling</a></li>
+        <li><strong>Recycling bins:</strong> three bins, for bottles &amp; cans, paper, and yard trim. The county provides the bins for bottles &amp; cans and for paper (<a href="https://www2.montgomerycountymd.gov/depwebstore/items.aspx?subcatalog_id=11" target="_blank" class="full">order bins</a>). For yard trim, use your own can and mark it.</li>
+        <li><strong>Oil, electronics, batteries, and toxics:</strong> drop off at the <a href="https://www.montgomerycountymd.gov/sws/facilities/ts/" target="_blank" class="full">Shady Grove Transfer Station</a></li>
+        <li><strong>Holiday schedules:</strong> <a href="https://www.montgomerycountymd.gov/sws/holidays/" target="_blank" class="full">holiday collection schedule</a>, or <a href="https://www2.montgomerycountymd.gov/depcollectionday/" target="_blank" class="full">sign up for email or text alerts</a></li>
+        <li><strong>Fall leaf collection:</strong> rake your leaves to the curb, no bagging needed. Includes two pick-ups over 6 to 8 weeks. <a href="https://www.montgomerycountymd.gov/DOT-Highway/leaf/index.html" target="_blank" class="full">Leaf collection program</a></li>
+        <li><strong>Tree Montgomery:</strong> a county program that plants free shade trees in the yards of single-family homes. <a href="https://treemontgomery.org/request-a-tree/" target="_blank" class="full">Request a tree</a>. See also <a href="community.html">Wyngate Tree Friends</a>.</li>
+      </ul>
+
+      <h3 class="sub">Transportation</h3>
+      <ul class="res-list">
+        <li><strong>Ride On buses (Montgomery County):</strong> Routes 30 and 47. <a href="https://www.montgomerycountymd.gov/dot-transit/routesandschedules/rideonroutes.html" target="_blank" class="full">Routes and schedules</a></li>
+        <li><strong>Metrobus (WMATA):</strong> J1 and J2. <a href="https://www.wmata.com/schedules/timetables/index.cfm" target="_blank" class="full">Timetables</a></li>
+        <li><strong>Metro:</strong> Medical Center and Bethesda stations. <a href="https://www.wmata.com/" target="_blank">www.wmata.com</a></li>
+      </ul>
+
+      <h3 class="sub">Libraries</h3>
+      <p><a href="https://www.montgomerycountymd.gov/library/" target="_blank" class="full">Montgomery County Public Libraries</a></p>
+      <div class="res-grid">
+        <div class="res-card"><h3>Davis Library</h3><p>6400 Democracy Blvd., Bethesda, MD 20817</p><p>240-777-0922</p></div>
+        <div class="res-card"><h3>Connie Morella (Bethesda) Library</h3><p>7400 Arlington Road, Bethesda, MD 20814</p><p>240-777-0970</p></div>
+      </div>
+
+      <h3 class="sub">Playgrounds</h3>
+      <ul class="res-list">
+        <li>Ayrlawn Local Park, 5652 Oakmont Avenue, Bethesda</li>
+        <li>Fernwood Park, 6708 Michaels Drive, Bethesda</li>
+        <li>Stratton Local Park, 9925 Harrogate Road, Bethesda</li>
+        <li>Cabin John Park, 7400 Tuckerman Lane, Bethesda</li>
+        <li>Maplewood-Alta Vista Park, 5209 Alta Vista Road, Bethesda</li>
+      </ul>
+
+      <h3 class="sub">Pools</h3>
+      <ul class="res-list">
+        <li><a href="https://www.ymca.org/locations/ymca-bethesda-chevy-chase" target="_blank" class="full">YMCA</a>, 9401 Old Georgetown Road, Bethesda</li>
+        <li><a href="https://ogcpoolwebsite.wixsite.com/ogcdolphins" target="_blank" class="full">Old Georgetown Club</a>, 9600 Fernwood Road, Bethesda</li>
+        <li><a href="https://www.montgomerycountymd.gov/rec/facilities/aquaticcenters/kennedyshriver.html" target="_blank" class="full">Kennedy Shriver Aquatic Center</a>, 5900 Executive Boulevard, North Bethesda</li>
+        <li>Bethesda Outdoor Pool, 6300 Hillandale Road, Bethesda</li>
+      </ul>
+
+      <h3 class="sub">Recreation Centers</h3>
+      <p><a href="https://www.montgomerycountymd.gov/rec/" target="_blank" class="full">County recreation centers</a> offer many free activities, though most are not nearby.</p>
+
+      <h3 class="sub">Parks &amp; Gardens</h3>
+      <ul class="res-list">
+        <li>Wyngate Woods Neighborhood Park, 6410 Tulsa Lane, Bethesda</li>
+        <li>McCrillis Gardens, 6910 Greentree Road, Bethesda</li>
+        <li>Great Falls National Historic Park, 11710 MacArthur Blvd., Potomac</li>
+        <li>Cabin John Park, 7400 Tuckerman Lane, Bethesda</li>
+      </ul>
+      <p>More information at <a href="https://montgomeryparks.org/" target="_blank">montgomeryparks.org</a>.</p>
+    </div>
+
+    <!-- SOURCE -->
+    <div class="history-section">
+      <p class="section-label">About This Guide</p>
+      <h2>We're Glad You're Here</h2>
+      <div class="section-rule"></div>
+      <p>This page is adapted from the Wyngate Welcome Letter and Resource Guide prepared by the Wyngate Citizens Association and Wyngate Maplewood Neighbors Helping Neighbors. Shared by Naira.</p>
+      <p class="credits-note">Photos from the Wyngate Welcome Letter.</p>
+      <p>Spot something out of date? Let us know at <a href="mailto:WyngateBoard@groups.io">WyngateBoard@groups.io</a>.</p>
+      <p class="no-print">Tip: to keep a copy, use your browser's Print command and choose "Save as PDF."</p>
+      <p class="print-only">Online version: wyngatecitizens.org/new-neighbors.html</p>
+    </div>
+
+  </div><!-- end content-wrap -->
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Wyngate Citizens Association &nbsp;·&nbsp; Bethesda, Maryland 20817</p>
+    <p style="margin-top:0.5rem">Contact the board: <a href="mailto:WyngateBoard@groups.io">WyngateBoard@groups.io</a></p>
+    <p style="margin-top:0.5rem; font-size:0.78rem; opacity:0.6;">© 2025 Wyngate Citizens Association</p>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('nav-toggle');
+    const links = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => links.classList.toggle('open'));
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+  </script>
+
+</body>
+</html>
