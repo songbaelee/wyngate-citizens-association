@@ -663,6 +663,9 @@
     @media (max-width: 600px) { .welcome-photos { grid-template-columns:1fr; } }
     @media print { .welcome-photos { gap:0.4rem; margin-bottom:1rem; } }
 
+    @media (min-width: 769px) { .download-box > div { flex: 1 1 300px; } }
+    .download-box .btn { flex-shrink: 0; white-space: nowrap; }
+
     /* ── PRINT ── */
     @media print {
       @page { margin: 0.6in; }
@@ -742,6 +745,20 @@
         <h3>Wyngate Maplewood Neighbors Helping Neighbors (WMNHN)</h3>
         <p>WMNHN is a free, all-volunteer village that facilitates "neighborly" assistance such as transportation and simple repairs. To learn more, visit <a href="https://wmnhn.org" target="_blank">wmnhn.org</a>.</p>
         <p>To ask for assistance or to volunteer, call 301-388-5112 or email <a href="mailto:WMNHN.Village@gmail.com">WMNHN.Village@gmail.com</a>.</p>
+      </div>
+      <div class="download-box no-print" style="margin-top:2rem">
+        <div>
+          <strong>Wyngate Welcome Letter</strong>
+          <p>A one-page welcome from the WCA and Wyngate Maplewood Neighbors Helping Neighbors.</p>
+        </div>
+        <a href="documents/wyngate-welcome-letter.pdf" class="btn btn-gold" download>Download PDF</a>
+      </div>
+      <div class="download-box no-print" style="margin-top:1rem">
+        <div>
+          <strong>Wyngate Resource Guide</strong>
+          <p>Three pages of phone numbers and websites for frequently requested services.</p>
+        </div>
+        <a href="documents/wyngate-resource-guide.pdf" class="btn btn-gold" download>Download PDF</a>
       </div>
     </div>
 
@@ -859,7 +876,7 @@
       <p>This page is adapted from the Wyngate Welcome Letter and Resource Guide prepared by the Wyngate Citizens Association and Wyngate Maplewood Neighbors Helping Neighbors. Shared by Naira.</p>
       <p class="credits-note">Photos from the Wyngate Welcome Letter.</p>
       <p>Spot something out of date? Let us know at <a href="mailto:WyngateBoard@groups.io">WyngateBoard@groups.io</a>.</p>
-      <p class="no-print">Tip: to keep a copy, use your browser's Print command and choose "Save as PDF."</p>
+      <p class="no-print">Printable versions of the Welcome Letter and Resource Guide are available as PDFs near the top of this page.</p>
       <p class="print-only">Online version: wyngatecitizens.org/new-neighbors.html</p>
     </div>
 
